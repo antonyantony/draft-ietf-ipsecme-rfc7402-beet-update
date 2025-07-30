@@ -483,7 +483,7 @@
  </li>
  <li>
    Copy the fragment flag and offset length from the inner IPv4 header to
-   BEET pseudo-header <xref target="IPv4-ph"/>.
+   BEET pseudo-header, <xref target="pseudoheader-frag"/>.
  </li>
  </ol>
   <t>
@@ -516,8 +516,8 @@
         <li>
           <t>
     Next Header - Identifies the data following this header.
-      </t>
-        </li>
+         </t>
+		     </li>
         <li>
           <t>
     Header Len - 8-bit unsigned integer. Length of the pseudo header in
@@ -607,8 +607,8 @@
  <t>
   It's crucial to highlight that IPv6 uses fragmentation information in a
   distinct manner than IPv4 <xref target="RFC8200"/> Section 4.5.
-  Specifically, an IPv6 fragment uses IPv6 optional extensions for
-  fragments. BEET mode treats the IPv6 optional extensions as ESP
+  Specifically, an IPv6 fragment uses IPv6 optional extension headers
+	for fragments. BEET mode treats the IPv6 optional extensions as ESP
 	payload and move from inner header to ESP payload.
 	</t>
 </section>
@@ -618,7 +618,7 @@
  Mixed family IPv4 inside and IPv6 outside.The inner datagram's IP version
  MUST be independent of the outer IP version. The inner address
  family and address are taken from the negotiated Traffic Selectors.
- When the inner datagram contains IPv4 with fragments or IPv4 options, use <xref target="IPv4-ph"/>.
+ When the inner datagram contains IPv4 with fragments or IPv4 options, use <xref target="IPv4-Frag"/>.
 </t>
 </section>
 
@@ -626,7 +626,7 @@
 <t>
 	Mixed family IPv6 inside and IPv4 outside.
 	When the inner datagram is an IPv6 datagram with IPv6 optional
-	extensions, copy it into ESP payload <xref target="IPv6-Frag"/>
+	extension headers, copy it into ESP payload <xref target="IPv6-Frag"/>
 </t>
 </section>
 </section>
