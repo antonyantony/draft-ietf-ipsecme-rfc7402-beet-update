@@ -6,11 +6,13 @@ IPSECME Working Group                                  R. Moskowitz, Ed.
 Internet-Draft                                            HTT Consulting
 Updates: rfc7402 (if approved)                                  P. Laari
 Intended status: Standards Track                                Ericsson
-Expires: 31 January 2026                                        J. Melen
+Expires: 2 February 2026                                        J. Melen
                                             Ericsson Software Technology
                                                                A. Antony
                                                                  secunet
-                                                            30 July 2025
+                                                               A. Gurtov
+                                                    Linköping University
+                                                           1 August 2025
 
 
              A Bound End-to-End Tunnel (BEET) mode for ESP
@@ -38,7 +40,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 31 January 2026.
+   This Internet-Draft will expire on 2 February 2026.
 
 Copyright Notice
 
@@ -48,16 +50,16 @@ Copyright Notice
    This document is subject to BCP 78 and the IETF Trust's Legal
    Provisions Relating to IETF Documents (https://trustee.ietf.org/
    license-info) in effect on the date of publication of this document.
+
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 1]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
    Please review these documents carefully, as they describe your rights
    and restrictions with respect to this document.  Code Components
-
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 1]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
    extracted from this document must include Revised BSD License text as
    described in Section 4.e of the Trust Legal Provisions and are
    provided without warranty as described in the Revised BSD License.
@@ -65,15 +67,15 @@ Internet-Draft              BEET mode for ESP                  July 2025
 Table of Contents
 
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
-   2.  Terms and Definitions . . . . . . . . . . . . . . . . . . . .   2
-     2.1.  Requirements Terminology  . . . . . . . . . . . . . . . .   2
+   2.  Terms and Definitions . . . . . . . . . . . . . . . . . . . .   3
+     2.1.  Requirements Terminology  . . . . . . . . . . . . . . . .   3
    3.  Protocol Definition . . . . . . . . . . . . . . . . . . . . .   3
      3.1.  Changes to Security Association Data Structure  . . . . .   3
      3.2.  Packet Format . . . . . . . . . . . . . . . . . . . . . .   3
-     3.3.  Inner IPv4 Datagram . . . . . . . . . . . . . . . . . . .   3
+     3.3.  Inner IPv4 Datagram . . . . . . . . . . . . . . . . . . .   4
      3.4.  Inner IPv6 Datagram . . . . . . . . . . . . . . . . . . .   5
    4.  Cryptographic Processing  . . . . . . . . . . . . . . . . . .   5
-   5.  IP Header Processing  . . . . . . . . . . . . . . . . . . . .   5
+   5.  IP Header Processing  . . . . . . . . . . . . . . . . . . . .   6
    6.  Handling of Outgoing Packets  . . . . . . . . . . . . . . . .   6
    7.  Handling of Incoming Packets  . . . . . . . . . . . . . . . .   7
    8.  Handling of IPv4 Options  . . . . . . . . . . . . . . . . . .   8
@@ -81,19 +83,36 @@ Table of Contents
      9.1.  Inner IPv4 Fragment . . . . . . . . . . . . . . . . . . .   9
      9.2.  Inner IPv6 Fragment . . . . . . . . . . . . . . . . . . .  11
      9.3.  IPv4-in-IPv6  . . . . . . . . . . . . . . . . . . . . . .  11
-     9.4.  IPv6-in-IPv4  . . . . . . . . . . . . . . . . . . . . . .  11
-   10. Policy Considerations . . . . . . . . . . . . . . . . . . . .  11
+     9.4.  IPv6-in-IPv4  . . . . . . . . . . . . . . . . . . . . . .  12
+   10. IPsec Specific Policy Considerations  . . . . . . . . . . . .  12
    11. Security Considerations . . . . . . . . . . . . . . . . . . .  12
-   12. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  12
-   13. Implementation Status . . . . . . . . . . . . . . . . . . . .  12
-   14. Acknowledgments . . . . . . . . . . . . . . . . . . . . . . .  13
-   15. Normative References  . . . . . . . . . . . . . . . . . . . .  13
+   12. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  13
+   13. Implementation Status . . . . . . . . . . . . . . . . . . . .  13
+   14. Acknowledgments . . . . . . . . . . . . . . . . . . . . . . .  14
+   15. Normative References  . . . . . . . . . . . . . . . . . . . .  14
    16. Informative References  . . . . . . . . . . . . . . . . . . .  14
-   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  14
+   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  15
 
 1.  Introduction
 
-   TBD
+   The Bound End-to-End Tunnel (BEET) mode for ESP [RFC4303], is an
+   integral part of HIP [RFC7401].  BEET was initially defined in
+   Appendix B of [RFC7402].
+
+   This document leaves the basic BEET processing unchanged to not
+   impact any [RFC7402] implementations, but separately defines BEET for
+   clearer referencing for use in IKEv2 [ikev2-beet-mode].  To assist
+   with BEET in IPsec, this document includes Section 10.
+
+
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 2]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
 
 2.  Terms and Definitions
 
@@ -104,15 +123,6 @@ Table of Contents
    "OPTIONAL" in this document are to be interpreted as described in BCP
    14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
-
-
-
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 2]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
 
 3.  Protocol Definition
 
@@ -130,8 +140,8 @@ Internet-Draft              BEET mode for ESP                  July 2025
 
    *  A pair of outer IP addresses.
 
-   *  Cryptographic keys and other data as defined in [RFC4301]
-      Section 4.4.2.
+   *  Cryptographic keys and other data as defined in Section 4.4.2 of
+      [RFC4301].
 
    A conforming implementation MAY store the data in a way similar to a
    regular tunnel mode Security Association.
@@ -151,6 +161,15 @@ Internet-Draft              BEET mode for ESP                  July 2025
    following diagram illustrates ESP BEET mode positioning for typical
    IPv4 and IPv6 packets.
 
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 3]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
 3.3.  Inner IPv4 Datagram
 
                       +-----------------------------+
@@ -158,17 +177,6 @@ Internet-Draft              BEET mode for ESP                  July 2025
                       +-----------------------------+
 
              Figure 1: IPv4 INNER DATAGRAM BEFORE APPLYING ESP
-
-
-
-
-
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 3]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
 
            +--------------------------------------------------+
            | outer IP hdr  |     |     |      |   ESP   | ESP |
@@ -206,6 +214,18 @@ Internet-Draft              BEET mode for ESP                  July 2025
       Figure 5: IPv4 AFTER APPLYING ESP, OUTER v4 ADDRESSES INNER IPv4
                                   OPTIONS
 
+
+
+
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 4]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
      +---------------------------------------------------------------+
      | outer  | new ext |     | PH       |     |      |  ESP   | ESP |
      | IP hdr | hdrs.   | ESP | Options  | TCP | Data | Trailer| ICV |
@@ -216,15 +236,6 @@ Internet-Draft              BEET mode for ESP                  July 2025
                                 PH = BEET mode Pseudo-Header
 
      Figure 6: IPv4 + OPTIONS AFTER APPLYING ESP, OUTER IPv6 ADDRESSES
-
-
-
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 4]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
 
 3.4.  Inner IPv6 Datagram
 
@@ -263,6 +274,14 @@ Internet-Draft              BEET mode for ESP                  July 2025
    incoming ESP protected messages are verified and decrypted exactly as
    if regular transport mode was used.  The resulting cleartext packet
    is subject to IP header processing as defined in Section 5 and
+
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 5]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
    Section 7
 
 5.  IP Header Processing
@@ -272,15 +291,6 @@ Internet-Draft              BEET mode for ESP                  July 2025
    header is kept intact.  In the regular tunnel mode, an outer IP
    header is created on output and discarded on input.  In BEET mode,
    the IP header is replaced with another one on both input and output.
-
-
-
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 5]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
 
    On the BEET mode output side, the IP header processing MUST first
    ensure that the IP addresses in the original IP header contain the
@@ -321,6 +331,13 @@ Internet-Draft              BEET mode for ESP                  July 2025
        ensured that the designated inner source address would be
        selected at a later stage.
 
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 6]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
    2.  The IP payload (the contents of the packet beyond the IP header)
        is wrapped into an ESP header as defined in Section 3.3 of
        [RFC4303].
@@ -330,14 +347,6 @@ Internet-Draft              BEET mode for ESP                  July 2025
        addresses, as defined in the SA.  Note that in some
        implementations there may be no real IP header at this time but
        the source and destination addresses may be carried out of band.
-
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 6]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
        In the case where the source address must be left unassigned, it
        SHOULD be ensured that the right source address is selected at a
        later stage.  Other than the addresses, it is RECOMMENDED that
@@ -367,6 +376,24 @@ Internet-Draft              BEET mode for ESP                  July 2025
        Since the ESP verification succeeded, the packet can be safely
        assumed to have arrived from the right sender.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 7]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
    3.  A new IP header is constructed, replacing the original one.  The
        new IP header MUST contain the inner source and destination
        addresses, as defined in the SA.  If the sender has set the ESP
@@ -386,14 +413,6 @@ Internet-Draft              BEET mode for ESP                  July 2025
    the inner and outer addresses from different address families is
    used, this simple strategy does not work.
 
-
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 7]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
 8.  Handling of IPv4 Options
 
    In BEET mode, if IPv4 options are transported inside the tunnel, the
@@ -407,12 +426,29 @@ Internet-Draft              BEET mode for ESP                  July 2025
    padded to an 8-octet boundary.  The padding length is expressed in
    octets; valid padding lengths are 0 or 4 octets, as the original IPv4
    options are already padded to a 4-octet boundary.  The padding MUST
-   be filled with No Operation (NOP) options as defined in Section 3.1
-   ("Internet Header Format") of [RFC791] ("Internet Protocol").  The
+   be filled with No Operation (NOP) options as defined in (Internet
+   Header Format) Section 3.1 of [RFC791] (Internet Protocol).  The
    padding is added in front of the original options to ensure that the
    receiver is able to reconstruct the original IPv4 datagram.  The
    Header Length field contains the length of the IPv4 options, and
    padding in 8-octet units.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 8]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
 
       0                   1                   2                   3
       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -442,19 +478,6 @@ Internet-Draft              BEET mode for ESP                  July 2025
    IHL would be different from the inner header IHL NEXT paragraph is
    extra???]
 
-
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 8]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
-   The receiver MUST remove this pseudo-header and padding as a part of
-   BEET processing, in order reconstruct the original IPv4 datagram.
-   The IPv4 options included into the pseudo-header MUST be added after
-   the reconstructed IPv4 (inner) header on the receiving side.
-
 9.  Handling of Inner IP Fragment
 
 9.1.  Inner IPv4 Fragment
@@ -474,6 +497,15 @@ Internet-Draft              BEET mode for ESP                  July 2025
    2.  Drop the IPv4 fragments, i.e., BEET mode IPv4 support for
        fragments is optional.
 
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026                [Page 9]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
    3.  Copy the fragment flag and offset length from the inner IPv4
        header to BEET pseudo-header, Figure 11.
 
@@ -482,8 +514,8 @@ Internet-Draft              BEET mode for ESP                  July 2025
    padded to 8 octet boundary.  The padding length is expressed in
    octets, valid padding lengths are 0 or 4 octets as the original IPv4
    options are already padded to 4 octet boundary.  The padding MUST be
-   filled with NOP options as defined in Internet Protocol [RFC791]
-   section 3.1 Internet header format.  The padding is added in front of
+   filled with NOP options as defined in Internet Protocol Section 3.1
+   of [RFC791] Internet header format.  The padding is added in front of
    the original options to ensure that the receiver is able to
    reconstruct the original IPv4 datagram.  The Header Length field
    contains the length of the IPv4 options, and padding in 8 octets
@@ -499,46 +531,48 @@ Internet-Draft              BEET mode for ESP                  July 2025
       |                     IPv4 options (opt.) | Opt Padding         |
       +---------------------------------------------------------------+
 
-
-
-Moskowitz, et al.        Expires 31 January 2026                [Page 9]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
                  Figure 11: BEET mode pseudo header format
 
-   *  Next Header - Identifies the data following this header.
+   Next Header               Identifies the data following this header.
 
-   *  Header Len - 8-bit unsigned integer.  Length of the pseudo header
-      in 8-octet units, including IHF and Fragment offset, IPv4 options,
-      when present, not including the first 8 octets.
+   Header Len                8-bit unsigned integer.  Length of the
+                             pseudo header in 8-octet units, including
+                             IHF and Fragment offset, IPv4 options, when
+                             present, not including the first 8 octets.
 
-   *  Pad Len - 8-bits unsigned integer.  Length of padding in octets,
-      valid padding lengths are:
+   Pad Len                   8-bits unsigned integer.  Length of padding
+                             in octets, valid padding lengths are:
 
-      -  0, 4 : no IPv4 fragment and options are present [AA Note : old
-         case]
+                             0, 4    no IPv4 fragment and options are
+                                     present [AA Note : old case]
 
-      -  2, 6 : IPv4 fragment and no IPv4 options.
+                             2, 6    IPv4 fragment and no IPv4 options.
 
-      -  2, 6 : IPv4 fragment and options.
+                             2, 6    IPv4 fragment and options.
 
-   *  F - 2 bits Flags. 00 IP options, 01 Fragment, 10 IP options and
-      Fragment, 11 Reserved
+   F                         2 bits Flags. 00 IP options, 01 Fragment,
+                             10 IP options and Fragment, 11 Reserved
 
-   *  Reserved - Lower 6-bits, set to zero
+   Reserved                  Lower 6-bits, set to zero
 
-   *  IHF - Flags from the inner IP header (optional) when F = 01 or 10
 
-   *  Fragment offset 13 bits - Fragment offset from the inner IP header
-      (optional) when F = 01 or 10
 
-   *  Padding - 0, 2 or 4 octets of zeros, depending on the fragment
-      flag.
+Moskowitz, et al.        Expires 2 February 2026               [Page 10]
+
+Internet-Draft              BEET mode for ESP                August 2025
 
-   *  IPv4 options - IPv4 options from the inner IP header with optional
-      padding.  Alligned to 32 bits.
+
+   IHF                       Flags from the inner IP header (optional)
+                             when F = 01 or 10
+
+   Fragment offset 13 bits   Fragment offset from the inner IP header
+                             (optional) when F = 01 or 10
+
+   Padding                   0, 2 or 4 octets of zeros, depending on the
+                             fragment flag.
+
+   IPv4 options              IPv4 options from the inner IP header with
+                             optional padding.  Alligned to 32 bits.
 
 
    The receiver MUST remove this pseudo-header and padding as a part of
@@ -555,13 +589,6 @@ Internet-Draft              BEET mode for ESP                  July 2025
    The IPv4 options included into the pseudo-header MUST be added after
    the reconstructed IPv4 (inner) header on the receiving side.
 
-
-
-Moskowitz, et al.        Expires 31 January 2026               [Page 10]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
    Note: When the pseudo-header is present due to the presence of IPv4
    options in the inner IP header, the outer header's IHL (Internet
    Header Length) would be different from the inner IP header IHL.
@@ -569,8 +596,8 @@ Internet-Draft              BEET mode for ESP                  July 2025
 9.2.  Inner IPv6 Fragment
 
    It's crucial to highlight that IPv6 uses fragmentation information in
-   a distinct manner than IPv4 [RFC8200] Section 4.5.  Specifically, an
-   IPv6 fragment uses IPv6 optional extension headers for fragments.
+   a distinct manner than IPv4 Section 4.5 of [RFC8200].  Specifically,
+   an IPv6 fragment uses IPv6 optional extension headers for fragments.
    BEET mode treats the IPv6 optional extensions as ESP payload and move
    from inner header to ESP payload.
 
@@ -582,15 +609,24 @@ Internet-Draft              BEET mode for ESP                  July 2025
    Selectors.  When the inner datagram contains IPv4 with fragments or
    IPv4 options, use Section 9.1.
 
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026               [Page 11]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
 9.4.  IPv6-in-IPv4
 
    Mixed family IPv6 inside and IPv4 outside.  When the inner datagram
    is an IPv6 datagram with IPv6 optional extension headers, copy it
    into ESP payload Section 9.2
 
-10.  Policy Considerations
+10.  IPsec Specific Policy Considerations
 
-   In this section we describe how BEET mode affects on IPsec policy
+   In this section we describe how BEET mode affects IPsec policy
    processing.  This section is normative.
 
    A BEET Security Association SHOULD NOT be used with NULL
@@ -609,16 +645,7 @@ Internet-Draft              BEET mode for ESP                  July 2025
    containing the pair of inner IP addresses from escaping to the wire
    in cleartext.
 
-
-
-
-
-Moskowitz, et al.        Expires 31 January 2026               [Page 11]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
-   On the input side,no policy processing is necessary for encrypted
+   On the input side, no policy processing is necessary for encrypted
    packets.  The SA is deduced from the SPI and destination address.  A
    single SA MAY be associated with several outter destination
    addresses.  Since the outer IPsec addresses are discarded, and since
@@ -637,6 +664,15 @@ Internet-Draft              BEET mode for ESP                  July 2025
    In this document, the usage of ESP [RFC4303] between hosts to protect
    data traffic is introduced.  The security considerations for ESP are
    discussed in the ESP specification.
+
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026               [Page 12]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
 
    In this section we discuss the security properties of the BEET mode,
    discussing some and point out some of its limitations [RFC3552].
@@ -660,20 +696,21 @@ Internet-Draft              BEET mode for ESP                  July 2025
 
 13.  Implementation Status
 
+   BEET mode was first implemented as a patch to Linux kernel by
+   Helsinki Institute for Information Technology, Finland around 2007.
+   It was later submitted for kernel integration and included into
+   mainstream release around 2010.  See BEET patch for 2.6.20.21 linux
+   kernel (Joakim Koskela).  [HIPL] (HIP for Linux) is a software
+   project that implements the Host Identity Protocol (HIP) on Linux
+   systems.  It was funded under InfraHIP label by Finnish innovation
+   agency Tekes.
+
    [Note to RFC Editor: Please remove this section and the reference to
    [RFC6982] before publication.]
 
    This section records the status of known implementations of the
    protocol defined by this specification at the time of posting of this
    Internet-Draft, and is based on a proposal described in [RFC7942].
-
-
-
-Moskowitz, et al.        Expires 31 January 2026               [Page 12]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
    The description of implementations in this section is intended to
    assist the IETF in its decision processes in progressing drafts to
    RFCs.  Please note that the listing of any individual implementation
@@ -683,6 +720,15 @@ Internet-Draft              BEET mode for ESP                  July 2025
    be construed to be, a catalog of available implementations or their
    features.  Readers are advised to note that other implementations may
    exist.
+
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026               [Page 13]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
 
    According to [RFC7942], "this will allow reviewers and working groups
    to assign due consideration to documents that have the benefit of
@@ -722,15 +768,30 @@ Internet-Draft              BEET mode for ESP                  July 2025
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/info/rfc8174>.
 
-
-
-
-Moskowitz, et al.        Expires 31 January 2026               [Page 13]
-
-Internet-Draft              BEET mode for ESP                  July 2025
-
-
 16.  Informative References
+
+   [HIPL]     Helsinki Institute for Information Technology, "HIP for
+              Linux", <https://mkomu.kapsi.fi/hipl/>.
+
+
+
+
+
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026               [Page 14]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
+   [ikev2-beet-mode]
+              Antony, A. and S. Klassert, "IKEv2 negotiation for Bound
+              End-to-End Tunnel (BEET) mode ESP", Work in Progress,
+              Internet-Draft, draft-ietf-ipsecme-ikev2-beet-mode-00, 18
+              March 2025, <https://datatracker.ietf.org/doc/html/draft-
+              ietf-ipsecme-ikev2-beet-mode-00>.
 
    [RFC3552]  Rescorla, E. and B. Korver, "Guidelines for Writing RFC
               Text on Security Considerations", BCP 72, RFC 3552,
@@ -741,6 +802,11 @@ Internet-Draft              BEET mode for ESP                  July 2025
               Code: The Implementation Status Section", RFC 6982,
               DOI 10.17487/RFC6982, July 2013,
               <https://www.rfc-editor.org/info/rfc6982>.
+
+   [RFC7401]  Moskowitz, R., Ed., Heer, T., Jokela, P., and T.
+              Henderson, "Host Identity Protocol Version 2 (HIPv2)",
+              RFC 7401, DOI 10.17487/RFC7401, April 2015,
+              <https://www.rfc-editor.org/info/rfc7401>.
 
    [RFC7402]  Jokela, P., Moskowitz, R., and J. Melen, "Using the
               Encapsulating Security Payload (ESP) Transport Format with
@@ -767,23 +833,21 @@ Authors' Addresses
    Email: rgm@labs.htt-consult.com
 
 
+
+
+
+
+Moskowitz, et al.        Expires 2 February 2026               [Page 15]
+
+Internet-Draft              BEET mode for ESP                August 2025
+
+
    Petri Laari
    Ericsson
    Hirsalantie 11
    FI-02420 JORVAS
    Finland
    Email: petri.laari@ericsson.com
-
-
-
-
-
-
-
-
-Moskowitz, et al.        Expires 31 January 2026               [Page 14]
-
-Internet-Draft              BEET mode for ESP                  July 2025
 
 
    Jan Melen
@@ -799,6 +863,12 @@ Internet-Draft              BEET mode for ESP                  July 2025
    Email: antony.antony@secunet.com
 
 
+   Andrei Gurtov
+   Linköping University
+   IDA
+   SE-58183 Linköping
+   Sweden
+   Email: gurtov@acm.org
 
 
 
@@ -823,18 +893,4 @@ Internet-Draft              BEET mode for ESP                  July 2025
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Moskowitz, et al.        Expires 31 January 2026               [Page 15]
+Moskowitz, et al.        Expires 2 February 2026               [Page 16]
