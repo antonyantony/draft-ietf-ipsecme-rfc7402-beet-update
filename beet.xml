@@ -48,6 +48,18 @@
 	    <email>antony.antony@secunet.com</email>
 	  </address>
 	</author>
+	<author fullname="Andrei Gurtov" initials="A." surname="Gurtov">
+	<organization>Linköping University</organization>
+	<address>
+	  <postal>
+		<street>IDA</street>
+		<city>Linköping</city>
+		<code>58183</code>
+		<country>Sweden</country>
+	  </postal>
+	  <email>gurtov@acm.org</email>
+	</address>
+	</author>
   <date/>
     <area>sec</area>
     <workgroup>IPSECME Working Group</workgroup>
@@ -467,24 +479,17 @@
 	header's IHL would be different from the inner header IHL NEXT 
 	paragraph is extra???]
 </t>
-<t>
-	The receiver MUST remove this pseudo-header and padding as a part
-	of BEET processing, in order reconstruct the original IPv4
-	datagram. The IPv4 options included into the pseudo-header MUST be
-	added after the reconstructed IPv4 (inner) header on the receiving
-	side.
-</t>
 </section>
 <section title="Handling of Inner IP Fragment" anchor="IP-Frag">
 
 <section title="Inner IPv4 Fragment" anchor="IPv4-Frag">
 <t>
- When the inner IPv4 datagram is a fragment (as specified by the
- "more-fragments" flag being set to one <xref target="RFC791"/>), this flag
- MUST NOT be copied to the outer ESP datagram header. Additionally, for any
- non-first fragment with a "more-fragments" flag or "fragment offset field,"
- these two fields MUST NOT be copied to the outer IPv4 header of the ESP
- datagram.
+	When the inner IPv4 datagram is a fragment (as specified by the 
+	"more-fragments" flag being set to one <xref target="RFC791"/>), 
+	this flag MUST NOT be copied to the outer ESP datagram header. 
+	Additionally, for any non-first fragment with a "more-fragments" 
+	flag or "fragment offset field," these two fields MUST NOT be 
+	copied to the outer IPv4 header of the ESP datagram.
 </t>
 <t>
   Here are a few possible ways to deal with these IPv4 fragments.
@@ -530,7 +535,7 @@
    +---------------------------------------------------------------+
   ]]></artwork>
       </figure>
-	<dl newline="false" spacing="normal" indent="20">
+	<dl newline="false" spacing="normal" indent="26">
 		<dt>Next Header</dt>
 		<dd>
 			Identifies the data following this header.
@@ -590,28 +595,30 @@
 	</dl>
       <t>
   </t>
-	<t>
-  The receiver MUST remove this pseudo-header and padding as a part of BEET
-  processing, in order to reconstruct the original IPv4 datagram. The IPv4
-  options included in the pseudo-header MUST be added after the reconstructed
-  IPv4 (inner) header on the receiving side. Also copy the flags and Fragment offset
-  when the PH flags is 01, 10.
-  </t>
-  <t>
-  Note: when the IPv4 options are present, the outer header's IHL would be
-  different from the inner header IHL.
-  </t>
-  <t>
-   The receiver MUST remove this pseudo-header and padding as a part of
-   BEET processing, in order reconstruct the original IPv4 datagram.
-   The IPv4 options included into the pseudo-header MUST be added after
-   the reconstructed IPv4 (inner) header on the receiving side.
-  </t>
-  <t>
-  Note: When the pseudo-header is present due to the presence of IPv4 options
-  in the inner IP header, the outer header's IHL (Internet Header Length) would
-  be different from the inner IP header IHL.
-  </t>
+<t>
+	The receiver MUST remove this pseudo-header and padding as a part 
+	of BEET processing, in order to reconstruct the original IPv4 
+	datagram. The IPv4 options included in the pseudo-header MUST be 
+	added after the reconstructed IPv4 (inner) header on the receiving 
+	side. Also copy the flags and Fragment offset when the PH flags is 
+	01, 10.
+</t>
+<t>
+	Note: when the IPv4 options are present, the outer header's IHL 
+	would be different from the inner header IHL.
+</t>
+<t>
+	The receiver MUST remove this pseudo-header and padding as a part 
+	of BEET processing, in order reconstruct the original IPv4 
+	datagram. The IPv4 options included into the pseudo-header MUST be 
+	added after the reconstructed IPv4 (inner) header on the receiving 
+	side.
+</t>
+<t>
+	Note: When the pseudo-header is present due to the presence of IPv4 
+	options in the inner IP header, the outer header's IHL (Internet 
+	Header Length) would be different from the inner IP header IHL.
+</t>
 </section>
 
 <section title="Inner IPv6 Fragment" anchor="IPv6-Frag">
@@ -627,10 +634,11 @@
 
 <section title="IPv4-in-IPv6" anchor="IPv4IPv6-Frag">
 <t>
- Mixed family IPv4 inside and IPv6 outside.The inner datagram's IP version
- MUST be independent of the outer IP version. The inner address
- family and address are taken from the negotiated Traffic Selectors.
- When the inner datagram contains IPv4 with fragments or IPv4 options, use <xref target="IPv4-Frag"/>.
+	Mixed family IPv4 inside and IPv6 outside.The inner datagram's IP 
+	version MUST be independent of the outer IP version. The inner 
+	address family and address are taken from the negotiated Traffic 
+	Selectors. When the inner datagram contains IPv4 with fragments or 
+	IPv4 options, use <xref target="IPv4-Frag"/>.
 </t>
 </section>
 
@@ -732,24 +740,24 @@
 <t>[Note to RFC Editor: Please remove this section and the reference to
 <xref target="RFC6982"/> before publication.]</t>
 
-<t>This section records the status of known implementations of the
-protocol defined by this specification at the time of posting of this
-Internet-Draft, and is based on a proposal described in <xref target="RFC7942"/>.
-The description of implementations in this section is intended to
-assist the IETF in its decision processes in progressing drafts to
-RFCs. Please note that the listing of any individual implementation
-here does not imply endorsement by the IETF. Furthermore, no effort
-has been spent to verify the information presented here that was
-supplied by IETF contributors. This is not intended as, and must not
-be construed to be, a catalog of available implementations or their
-features. Readers are advised to note that other implementations may
-exist.</t>
+<t>This section records the status of known implementations of the 
+protocol defined by this specification at the time of posting of this 
+Internet-Draft, and is based on a proposal described in <xref 
+target="RFC7942"/>. The description of implementations in this section 
+is intended to assist the IETF in its decision processes in progressing 
+drafts to RFCs. Please note that the listing of any individual 
+implementation here does not imply endorsement by the IETF. 
+Furthermore, no effort has been spent to verify the information 
+presented here that was supplied by IETF contributors. This is not 
+intended as, and must not be construed to be, a catalog of available 
+implementations or their features. Readers are advised to note that 
+other implementations may exist.</t>
 
-<t>According to <xref target="RFC7942"/>, "this will allow reviewers and working
-groups to assign due consideration to documents that have the benefit
-of running code, which may serve as evidence of valuable
-experimentation and feedback that have made the implemented protocols
-more mature.  It is up to the individual working groups to use this
+<t>According to <xref target="RFC7942"/>, "this will allow reviewers 
+and working groups to assign due consideration to documents that have 
+the benefit of running code, which may serve as evidence of valuable 
+experimentation and feedback that have made the implemented protocols 
+more mature.  It is up to the individual working groups to use this 
 information as they see fit".</t>
 
 <t>Authors are requested to add a note to the RFC Editor at the top of
