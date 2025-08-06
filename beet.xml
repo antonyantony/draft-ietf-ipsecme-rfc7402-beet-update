@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="rfc2629.xslt"?>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" consensus="true" docName="draft-moskowitz-ipsecme-rfc7402-beet-update-00"
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" consensus="true" docName="draft-moskowitz-ipsecme-rfc7402-beet-update-01"
 	category="std" ipr="trust200902" obsoletes="" updates="rfc7402" submissionType="IETF" xml:lang="en" 
 	tocInclude="true" tocDepth="4" symRefs="true" sortRefs="true" version="3">
   <front>
@@ -114,8 +114,6 @@
 	In this section we define the exact protocol formats and 
 	operations. This section is normative.
 </t>
-
-
 <section title="Changes to Security Association Data Structure">
 <t>
 	A BEET mode Security Association contains the same data as a 
@@ -123,7 +121,6 @@
 	the inner selectors must be single addresses and cannot be subnets.  
 	The data includes the following:
 </t>
-
 <ul>
 	<li>A pair of inner IP addresses.</li>
 	<li>A pair of outer IP addresses.</li>
@@ -141,7 +138,6 @@
 	IPv4-over-IPv6 and IPv6-over-IPv4 tunneling.
 </t>
 </section>
-
 <section title="Packet Format">
 <t>
 	The wire packet format is identical to the ESP transport mode wire 
@@ -153,8 +149,6 @@
 	illustrates ESP BEET mode positioning for typical IPv4 and IPv6 
 	packets.
 </t>
-</section>
-
 <section title="Inner IPv4 Datagram">
 <figure anchor="inneripv4before">
 <name>IPv4 INNER DATAGRAM BEFORE APPLYING ESP</name>
@@ -267,7 +261,6 @@
 ]]></artwork></figure>
 </section>
 </section>
-
 <section title="Cryptographic Processing">
 <t>
 	The outgoing packets MUST be protected exactly as in ESP transport 
@@ -284,7 +277,6 @@
 	target="Handling-of-Incoming"/>
 </t>
 </section>
-
 <section title="IP Header Processing" anchor="IP-Header-Processing">
 <t>
 	The biggest difference between BEET mode and the other two modes is 
@@ -325,10 +317,8 @@
 	the stack.
 </t>
 </section>
-
 <section title="Handling of Outgoing Packets" anchor="Handling-of-Outgoing">
 <t>The outgoing BEET mode packets are processed as follows:</t>
-
 <ol>
 	<li>
 		The system MUST verify that the IP header contains the inner 
@@ -366,7 +356,6 @@
 		options as defined <xref target="IPv4-ph"/>.
 	</li>
 </ol>
-
 <t>
 	Instead of literally discarding the IP header and constructing a 
 	new one, a conforming implementation MAY simply replace the 
@@ -375,10 +364,8 @@
 	address families is used, this simple strategy does not work.
 </t>
 </section>
-
 <section title="Handling of Incoming Packets" anchor="Handling-of-Incoming">
 <t>The incoming BEET mode packets are processed as follows:</t>
-
 <ol>
 	<li>
 		The system MUST verify and decrypt the incoming packet 
@@ -407,7 +394,6 @@
 		changes?]
 	</li>
 </ol>
-
 <t>
 	Instead of literally discarding the IP header and constructing a 
 	new one, a conforming implementation MAY simply replace the 
@@ -416,7 +402,6 @@
 	address families is used, this simple strategy does not work.
 </t>
 </section>
-
 <section anchor="IPv4-ph" title="Handling of IPv4 Options">
 <t>
 	In BEET mode, if IPv4 options are transported inside the tunnel, 
@@ -438,7 +423,6 @@
 	the original IPv4 datagram.  The Header Length field contains the 
 	length of the IPv4 options, and padding in 8-octet units.
 </t>
-
 <figure anchor="pseudoheader">
 <name>BEET mode pseudo header format</name>
 <artwork align="center"><![CDATA[
@@ -455,7 +439,6 @@
 +---------------------------------------------------------------+
 
 ]]></artwork></figure>
-
 	<dl newline="false" spacing="normal" indent="20">
 		<dt>Next Header</dt>
 		<dd>
@@ -480,8 +463,9 @@
 	paragraph is extra???]
 </t>
 </section>
-<section title="Handling of Inner IP Fragment" anchor="IP-Frag">
+</section>
 
+<section title="Handling of Inner IP Fragment" anchor="IP-Frag">
 <section title="Inner IPv4 Fragment" anchor="IPv4-Frag">
 <t>
 	When the inner IPv4 datagram is a fragment (as specified by the 
@@ -492,7 +476,7 @@
 	copied to the outer IPv4 header of the ESP datagram.
 </t>
 <t>
-  Here are a few possible ways to deal with these IPv4 fragments.
+	Here are a few possible ways to deal with these IPv4 fragments.
 </t>
 <ol>
  <li>
@@ -500,12 +484,12 @@
   fragmented as required.
  </li>
  <li>
-  Drop the IPv4 fragments, i.e., BEET mode IPv4 support for fragments is
-  optional.
+  Drop the IPv4 fragments, i.e., BEET mode IPv4 support for fragments 
+  is optional.
  </li>
  <li>
-   Copy the fragment flag and offset length from the inner IPv4 header to
-   BEET pseudo-header, <xref target="pseudoheader-frag"/>.
+   Copy the fragment flag and offset length from the inner IPv4 header 
+   to BEET pseudo-header, <xref target="pseudoheader-frag"/>.
  </li>
  </ol>
   <t>
@@ -517,11 +501,11 @@
 	MUST be filled with NOP options as defined in Internet Protocol 
 	<xref target="RFC791" section="3.1"/> Internet header format.  The 
 	padding is added in front of the original options to ensure that 
-	the receiver is able to reconstruct the original IPv4 datagram.  
-	The Header Length field contains the length of the IPv4 options, 
-	and padding in 8 octets units.
+	the receiver is able to reconstruct the original IPv4 datagram. The 
+	Header Length field contains the length of the IPv4 options, and 
+	padding in 8 octets units.
    </t>
-      <figure align="center" anchor="pseudoheader-frag">
+<figure align="center" anchor="pseudoheader-frag">
         <name> BEET mode pseudo header format </name>
         <artwork align="left"><![CDATA[
     0                   1                   2                   3
@@ -534,7 +518,7 @@
    |                     IPv4 options (opt.) | Opt Padding         |
    +---------------------------------------------------------------+
   ]]></artwork>
-      </figure>
+</figure>
 	<dl newline="false" spacing="normal" indent="26">
 		<dt>Next Header</dt>
 		<dd>
@@ -593,8 +577,6 @@
 			padding. Alligned to 32 bits.
 		</dd>
 	</dl>
-      <t>
-  </t>
 <t>
 	The receiver MUST remove this pseudo-header and padding as a part 
 	of BEET processing, in order to reconstruct the original IPv4 
@@ -620,7 +602,6 @@
 	Header Length) would be different from the inner IP header IHL.
 </t>
 </section>
-
 <section title="Inner IPv6 Fragment" anchor="IPv6-Frag">
  <t>
 	It's crucial to highlight that IPv6 uses fragmentation information 
@@ -631,7 +612,6 @@
 	payload.
 </t>
 </section>
-
 <section title="IPv4-in-IPv6" anchor="IPv4IPv6-Frag">
 <t>
 	Mixed family IPv4 inside and IPv6 outside.The inner datagram's IP 
@@ -641,7 +621,6 @@
 	IPv4 options, use <xref target="IPv4-Frag"/>.
 </t>
 </section>
-
 <section title="IPv6-in-IPv4" anchor="IPv6IPv4-Frag">
 <t>
 	Mixed family IPv6 inside and IPv4 outside.
@@ -650,7 +629,6 @@
 </t>
 </section>
 </section>
-
 
 <section anchor="IPsec-Policy" title="IPsec Specific Policy Considerations">
 <t>
@@ -767,8 +745,12 @@ publication, as well as the reference to <xref target="RFC7942"/>.</t>
 </section>
 
 <section title="Acknowledgments">
-<t>TBD</t>
-
+<t>
+	Antony Antony performed the original extraction of <xref 
+	target="RFC7402" section="B"/> to form this draft.  Most of the 
+	work after that has been cleaning up the formatting and adding more 
+	IPsec specific content.
+</t>
 </section>
 
 </middle>
