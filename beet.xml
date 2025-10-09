@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="rfc2629.xslt"?>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" consensus="true" docName="draft-moskowitz-ipsecme-rfc7402-beet-update-01"
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" consensus="true" docName="draft-moskowitz-ipsecme-rfc7402-beet-update-02"
 	category="std" ipr="trust200902" obsoletes="" updates="rfc7402" submissionType="IETF" xml:lang="en" 
 	tocInclude="true" tocDepth="4" symRefs="true" sortRefs="true" version="3">
   <front>
@@ -463,8 +463,6 @@
 	paragraph is extra???]
 </t>
 </section>
-</section>
-
 <section title="Handling of Inner IP Fragment" anchor="IP-Frag">
 <section title="Inner IPv4 Fragment" anchor="IPv4-Frag">
 <t>
@@ -627,6 +625,7 @@
 	When the inner datagram is an IPv6 datagram with IPv6 optional
 	extension headers, copy it into ESP payload <xref target="IPv6-Frag"/>
 </t>
+</section>
 </section>
 </section>
 
