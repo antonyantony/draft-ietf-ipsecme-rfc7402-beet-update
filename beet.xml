@@ -610,13 +610,13 @@
 	payload.
 </t>
 </section>
-<section title="IPv4-in-IPv6" anchor="IPv4IPv6-Frag">
+<section title="IPv4-in-IPv6" anchor="IPv4-in-IPv6">
 <t>
 	Mixed family IPv4 inside and IPv6 outside.The inner datagram's IP 
 	version MUST be independent of the outer IP version. The inner 
 	address family and address are taken from the negotiated Traffic 
 	Selectors. When the inner datagram contains IPv4 with fragments or 
-	IPv4 options, use <xref target="IPv4-Frag"/>.
+	IPv4 options, use <xref target="IPv4-Frag"/>, or <xref target="IPv4-ph"/>
 </t>
 </section>
 <section title="IPv6-in-IPv4" anchor="IPv6IPv4-Frag">
