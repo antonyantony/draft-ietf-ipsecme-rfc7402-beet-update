@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="rfc2629.xslt"?>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" consensus="true" docName="draft-ipsecme-rfc7402-beet-update-00"
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" consensus="true" docName="draft-ipsecme-rfc7402-beet-update-01"
 	category="std" ipr="trust200902" obsoletes="" updates="rfc7402" submissionType="IETF" xml:lang="en" 
 	tocInclude="true" tocDepth="4" symRefs="true" sortRefs="true" version="3">
   <front>
