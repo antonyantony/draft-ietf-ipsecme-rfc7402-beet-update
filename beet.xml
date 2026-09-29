@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="rfc2629.xslt"?>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" consensus="true" docName="draft-moskowitz-ipsecme-rfc7402-beet-update-02"
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" consensus="true" docName="draft-ipsecme-rfc7402-beet-update-00"
 	category="std" ipr="trust200902" obsoletes="" updates="rfc7402" submissionType="IETF" xml:lang="en" 
 	tocInclude="true" tocDepth="4" symRefs="true" sortRefs="true" version="3">
   <front>
@@ -610,13 +610,13 @@
 	payload.
 </t>
 </section>
-<section title="IPv4-in-IPv6" anchor="IPv4-in-IPv6">
+<section title="IPv4-in-IPv6" anchor="IPv4IPv6-Frag">
 <t>
 	Mixed family IPv4 inside and IPv6 outside.The inner datagram's IP 
 	version MUST be independent of the outer IP version. The inner 
 	address family and address are taken from the negotiated Traffic 
 	Selectors. When the inner datagram contains IPv4 with fragments or 
-	IPv4 options, use <xref target="IPv4-Frag"/>, or <xref target="IPv4-ph"/>
+	IPv4 options, use <xref target="IPv4-Frag"/>.
 </t>
 </section>
 <section title="IPv6-in-IPv4" anchor="IPv6IPv4-Frag">
