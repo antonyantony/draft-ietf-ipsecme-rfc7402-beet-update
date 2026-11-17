@@ -6,17 +6,17 @@ IPSECME Working Group                                  R. Moskowitz, Ed.
 Internet-Draft                                            HTT Consulting
 Updates: rfc7402 (if approved)                                  P. Laari
 Intended status: Standards Track                                Ericsson
-Expires: 12 April 2026                                          J. Melen
+Expires: 29 November 2026                                       J. Melen
                                             Ericsson Software Technology
                                                                A. Antony
                                                                  secunet
                                                                A. Gurtov
                                                     Linköping University
-                                                          9 October 2025
+                                                             28 May 2026
 
 
              A Bound End-to-End Tunnel (BEET) mode for ESP
-             draft-moskowitz-ipsecme-rfc7402-beet-update-02
+                  draft-ipsecme-rfc7402-beet-update-00
 
 Abstract
 
@@ -40,11 +40,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 12 April 2026.
+   This Internet-Draft will expire on 29 November 2026.
 
 Copyright Notice
 
-   Copyright (c) 2025 IETF Trust and the persons identified as the
+   Copyright (c) 2026 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -53,9 +53,9 @@ Copyright Notice
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 1]
+Moskowitz, et al.       Expires 29 November 2026                [Page 1]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    Please review these documents carefully, as they describe your rights
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 2]
+Moskowitz, et al.       Expires 29 November 2026                [Page 2]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
 2.  Terms and Definitions
@@ -165,9 +165,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 3]
+Moskowitz, et al.       Expires 29 November 2026                [Page 3]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
 3.2.1.  Inner IPv4 Datagram
@@ -221,9 +221,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 4]
+Moskowitz, et al.       Expires 29 November 2026                [Page 4]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
      +---------------------------------------------------------------+
@@ -277,9 +277,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 5]
+Moskowitz, et al.       Expires 29 November 2026                [Page 5]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    Section 3.4 and Section 3.6
@@ -333,9 +333,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 6]
+Moskowitz, et al.       Expires 29 November 2026                [Page 6]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    2.  The IP payload (the contents of the packet beyond the IP header)
@@ -389,9 +389,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 7]
+Moskowitz, et al.       Expires 29 November 2026                [Page 7]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    3.  A new IP header is constructed, replacing the original one.  The
@@ -445,9 +445,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 8]
+Moskowitz, et al.       Expires 29 November 2026                [Page 8]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
       0                   1                   2                   3
@@ -501,9 +501,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                 [Page 9]
+Moskowitz, et al.       Expires 29 November 2026                [Page 9]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    3.  Copy the fragment flag and offset length from the inner IPv4
@@ -557,9 +557,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                [Page 10]
+Moskowitz, et al.       Expires 29 November 2026               [Page 10]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    IHF                       Flags from the inner IP header (optional)
@@ -613,9 +613,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                [Page 11]
+Moskowitz, et al.       Expires 29 November 2026               [Page 11]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
 3.8.4.  IPv6-in-IPv4
@@ -669,9 +669,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                [Page 12]
+Moskowitz, et al.       Expires 29 November 2026               [Page 12]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    In this section we discuss the security properties of the BEET mode,
@@ -725,9 +725,9 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                [Page 13]
+Moskowitz, et al.       Expires 29 November 2026               [Page 13]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    According to [RFC7942], "this will allow reviewers and working groups
@@ -781,14 +781,14 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                [Page 14]
+Moskowitz, et al.       Expires 29 November 2026               [Page 14]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
-              Internet-Draft, draft-ietf-ipsecme-ikev2-beet-mode-01, 16
-              September 2025, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-ipsecme-ikev2-beet-mode-01>.
+              Internet-Draft, draft-ietf-ipsecme-ikev2-beet-mode-02, 23
+              March 2026, <https://datatracker.ietf.org/doc/html/draft-
+              ietf-ipsecme-ikev2-beet-mode-02>.
 
    [RFC3552]  Rescorla, E. and B. Korver, "Guidelines for Writing RFC
               Text on Security Considerations", BCP 72, RFC 3552,
@@ -837,9 +837,9 @@ Authors' Addresses
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                [Page 15]
+Moskowitz, et al.       Expires 29 November 2026               [Page 15]
 
-Internet-Draft              BEET mode for ESP               October 2025
+Internet-Draft              BEET mode for ESP                   May 2026
 
 
    Petri Laari
@@ -893,4 +893,4 @@ Internet-Draft              BEET mode for ESP               October 2025
 
 
 
-Moskowitz, et al.         Expires 12 April 2026                [Page 16]
+Moskowitz, et al.       Expires 29 November 2026               [Page 16]
