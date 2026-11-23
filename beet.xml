@@ -140,14 +140,18 @@
 </section>
 <section title="Packet Format">
 <t>
-	The wire packet format is identical to the ESP transport mode wire 
-	format as defined in Section 3.1.1 of <xref target="RFC4303"/>. 
-	However, the resulting packet contains outer IP addresses instead 
-	of the inner IP addresses received from the upper layer.  The 
-	construction of the outer headers is defined in <xref 
-	target="RFC4301" section="5.1.2"/>. The following diagram 
-	illustrates ESP BEET mode positioning for typical IPv4 and IPv6 
-	packets.
+	The apparent wire packet format (ignoring the encryption) of the
+	contents of the packet is identical to the ESP transport mode wire
+	format as defined in Section 3.1.1 of <xref target="RFC4303"/>.
+	However, the contents describe an inner packet whose constant IP
+	addresses are described in the Security Association.
+	The construction of the outer headers is defined in <xref
+	target="RFC4301" section="5.1.2"/>.
+	BEET mode is functionally equivalent to a tunnel mode SA with those
+	two src/128 and dest/128 addresses (src/32 and dst/32 for IPv4) as
+	the only selectors.
+	The following diagram illustrates ESP BEET mode positioning for
+	typical IPv4 and IPv6 packets.
 </t>
 <section title="Inner IPv4 Datagram">
 <figure anchor="inneripv4before">
@@ -390,8 +394,10 @@
 		carried out of band.  In such a case, the out-of-band addresses 
 		MUST be the inner addresses. Other than the addresses, it is 
 		RECOMMENDED that the new IP header copies the fields from the 
-		original IP header. [AA how about ESP in UDP and mapping 
-		changes?]
+		original IP header. When ESP is encapsulated in UDP 
+		<xref target="RFC3948"/>, UDP decapsulation is a separate stage 
+		before BEET processing and handles any NAPT mapping changes; 
+		BEET mode does not change this.
 	</li>
 </ol>
 <t>
@@ -458,9 +464,9 @@
 	side.
 </t>
 <t>
-	[AA NOTE: Note: when the IPv4 options are present, the outer 
-	header's IHL would be different from the inner header IHL NEXT 
-	paragraph is extra???]
+	Note: When the pseudo header is present due to the presence of IPv4
+	options in the inner IP header, the outer header's IHL (Internet
+	Header Length) would be different from the inner IP header IHL.
 </t>
 </section>
 <section title="Handling of Inner IP Fragment" anchor="IP-Frag">
@@ -535,7 +541,7 @@
 		<dl newline="false" spacing="normal" indent="8">
 		<dt>0, 4</dt>
 		<dd>
-			no IPv4 fragment and options are present [AA Note : old case]
+			no IPv4 fragment, IPv4 options present
 		</dd>
 		<dt>2, 6</dt>
 		<dd>
@@ -582,22 +588,6 @@
 	added after the reconstructed IPv4 (inner) header on the receiving 
 	side. Also copy the flags and Fragment offset when the PH flags is 
 	01, 10.
-</t>
-<t>
-	Note: when the IPv4 options are present, the outer header's IHL 
-	would be different from the inner header IHL.
-</t>
-<t>
-	The receiver MUST remove this pseudo-header and padding as a part 
-	of BEET processing, in order reconstruct the original IPv4 
-	datagram. The IPv4 options included into the pseudo-header MUST be 
-	added after the reconstructed IPv4 (inner) header on the receiving 
-	side.
-</t>
-<t>
-	Note: When the pseudo-header is present due to the presence of IPv4 
-	options in the inner IP header, the outer header's IHL (Internet 
-	Header Length) would be different from the inner IP header IHL.
 </t>
 </section>
 <section title="Inner IPv6 Fragment" anchor="IPv6-Frag">
@@ -656,7 +646,7 @@
 <t>
 	On the input side, no policy processing is necessary for encrypted 
 	packets.  The SA is deduced from the SPI and destination address.  
-	A single SA MAY be associated with several outter destination 
+	A single SA MAY be associated with several outer destination 
 	addresses.  Since the outer IPsec addresses are discarded, and 
 	since the packet authenticity and integrity are protected by ESP, 
 	there is no need to check the outer addresses.  Since the inner 
@@ -767,6 +757,7 @@ publication, as well as the reference to <xref target="RFC7942"/>.</t>
 	<xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.3552.xml"/>
 	<xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6982.xml"/>
 	<xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.7942.xml"/>
+	<xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.3948.xml"/>
 	<xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.7401.xml"/>
 	<xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.7402.xml"/>
 	<xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8200.xml"/>
