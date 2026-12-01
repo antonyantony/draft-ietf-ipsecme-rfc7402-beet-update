@@ -494,8 +494,8 @@
   is optional.
  </li>
  <li>
-   Copy the fragment flag and offset length from the inner IPv4 header 
-   to BEET pseudo-header, <xref target="pseudoheader-frag"/>.
+   Copy the Identification, fragment flag and offset from the inner IPv4 
+   header to BEET pseudo-header, <xref target="pseudoheader-frag"/>.
  </li>
  </ol>
   <t>
@@ -519,7 +519,7 @@
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |  Next Header  |   Header Len  |    Pad Len    |F = 2| Reserved|
    +---------------+---------------+-------------------------------+
-   | IHF = 3 |Fragment offset (opt.) = 13 | PH padding             |
+   |   Identification (opt.) = 16  |IHF=3|Fragment offset (opt.)=13|
    +-----------------------------------------+---------------------+
    |                     IPv4 options (opt.) | Opt Padding         |
    +---------------------------------------------------------------+
@@ -545,11 +545,11 @@
 		<dd>
 			no IPv4 fragment, IPv4 options present
 		</dd>
-		<dt>2, 6</dt>
+		<dt>0</dt>
 		<dd>
 			IPv4 fragment and no IPv4 options.
 		</dd>
-		<dt>2, 6</dt>
+		<dt>0, 4</dt>
 		<dd>
 			IPv4 fragment and options.
 		</dd>
@@ -564,6 +564,13 @@
 		<dd>
 			Lower 6-bits, set to zero
 		</dd>
+		<dt>Identification 16 bits</dt>
+		<dd>
+			Identification from the inner IPv4 header (optional) when 
+			F = 01 or 10, see <xref target="RFC791" section="3.1"/>.  
+			It MUST NOT be copied to the outer IP header, and the 
+			receiver MUST NOT take it from the outer IP header.
+		</dd>
 		<dt>IHF</dt>
 		<dd>
 			Flags from the inner IP header (optional) when F = 01 or 10
@@ -575,7 +582,7 @@
 		</dd>
 		<dt>Padding</dt>
 		<dd>
-			0, 2 or 4 octets of zeros, depending on the fragment flag.
+			0 or 4 octets of zeros, depending on the options.
 		</dd>
 		<dt>IPv4 options</dt>
 		<dd>
@@ -588,7 +595,7 @@
 	of BEET processing, in order to reconstruct the original IPv4 
 	datagram. The IPv4 options included in the pseudo-header MUST be 
 	added after the reconstructed IPv4 (inner) header on the receiving 
-	side. Also copy the flags and Fragment offset when the PH flags is 
+	side. Also copy the Identification, flags and Fragment offset when the PH flags is 
 	01, 10.
 </t>
 </section>
