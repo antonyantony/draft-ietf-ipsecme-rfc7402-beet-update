@@ -207,7 +207,8 @@
 +-------------------------------------------------------+
                       |<----- encryption -------->|
                 |<----------- integrity --------->|
-                    PH = BEET mode Pseudo-Header
+                    PH = BEET mode Pseudo-Header (present only when
+                         IPv4 options or fragments are carried)
 
 ]]></artwork></figure>
 <figure anchor="ipv6outeroptions">
@@ -215,14 +216,15 @@
 <artwork align="center"><![CDATA[
 
 
-+---------------------------------------------------------------+
-| outer  | new ext |     | PH       |     |      |  ESP   | ESP |
-| IP hdr | hdrs.   | ESP | Options  | TCP | Data | Trailer| ICV |
-+---------------------------------------------------------------+
-                         |<------ encryption ------------>|
-                   |<---------- integrity --------------->|
++----------------------------------------------------------+
+| outer  | new ext |     |     |     |      |  ESP   | ESP |
+| IP hdr | hdrs.   | ESP | PH  | TCP | Data | Trailer| ICV |
++----------------------------------------------------------+
+                         |<------ encryption ------>|
+                   |<--------- integrity ---------->|
 
-                           PH = BEET mode Pseudo-Header
+                    PH = BEET mode Pseudo-Header (present only when
+                         IPv4 options or fragments are carried)
 
 
 ]]></artwork></figure>
@@ -255,10 +257,10 @@
 <name>IPv6 DATAGRAM AFTER APPLYING ESP, OUTER IPv4 ADDRESSES</name>
 <artwork align="center"><![CDATA[
 
----------------------------------------------------
++--------------------------------------------------+
 | outer  |     | ext  |     |      |  ESP    | ESP |
 | IP hdr | ESP | hdrs.| TCP | Data | Trailer | ICV |
----------------------------------------------------
++--------------------------------------------------+
                |<------- encryption -------->|
          |<----------- integrity ----------->|
 
@@ -278,7 +280,7 @@
 	mode was used. The resulting cleartext packet is subject to IP 
 	header processing as defined in <xref 
 	target="IP-Header-Processing"/> and <xref 
-	target="Handling-of-Incoming"/>
+	target="Handling-of-Incoming"/>.
 </t>
 </section>
 <section title="IP Header Processing" anchor="IP-Header-Processing">
@@ -357,7 +359,7 @@
 		RECOMMENDED that they are discarded.  If the inner header 
 		contains one or more options that need to be transported 
 		between the tunnel endpoints, the sender MUST encapsulate the 
-		options as defined <xref target="IPv4-ph"/>.
+		options as defined in <xref target="IPv4-ph"/>.
 	</li>
 </ol>
 <t>
@@ -413,8 +415,8 @@
 	In BEET mode, if IPv4 options are transported inside the tunnel, 
 	the sender MUST include a pseudo header after the ESP header.  The 
 	pseudo header indicates that IPv4 options from the original packet 
-	are to be applied to the packet on the input side or the IPv4
-	fragmentation flags and fragmentation offset is set.
+	are to be applied to the packet on the input side, or that the IPv4
+	fragmentation flags and fragment offset are to be set.
 </t>
 <t>
 	The sender MUST set the Next Header field in the ESP header to 94. 
@@ -436,10 +438,10 @@
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|  Next Header  |   Header Len  |    Pad Len    |       Reserved|
+|  Next Header  |   Header Len  |    Pad Len    |   Reserved    |
 +---------------+---------------+-------------------------------+
 |              Padding (if needed)                              |
-+-----------------------------------------+---------------------+
++---------------------------------------------------------------+
 |                     IPv4 options ...                          |
 |                                                               |
 +---------------------------------------------------------------+
@@ -450,7 +452,7 @@
 		<dd>
 			identifies the data following this header.
 		</dd>
-		<dt>Length in octets</dt>
+		<dt>Header Len</dt>
 		<dd>
 			8-bit unsigned integer.  Length of the pseudo header in 
 			8-octet units, not including the first 8 octets.
