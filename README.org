@@ -1,0 +1,21 @@
+BEET Mode for ESP
+
+This is the working area for the WG Internet-Draft, *A Bound End-to-End Tunnel (BEET) mode for ESP* (updates RFC 7402)
+
+* [[https://antonyantony.github.io/draft-ietf-ipsecme-rfc7402-beet-update/draft-ietf-ipsecme-rfc7402-beet-update-latest.html][Editor's Copy]]
+* [[https://datatracker.ietf.org/doc/draft-ietf-ipsecme-rfc7402-beet-update/][Datatracker Page]]
+* [[https://author-tools.ietf.org/api/iddiff?doc_1=draft-ietf-ipsecme-rfc7402-beet-update&url_2=https://raw.githubusercontent.com/antonyantony/draft-ietf-ipsecme-rfc7402-beet-update/refs/heads/gh-pages/draft-ietf-ipsecme-rfc7402-beet-update-latest.txt][Diff with last submission]]
+
+Contributions can be made by creating pull requests.
+The GitHub interface supports creating pull requests using the Edit (✏) button.
+
+* Command Line Usage
+
+Formatted text, HTML and xml versions of the draft can be built using *make*.
+
+#+BEGIN_SRC sh
+$ make
+$ ls -l draft/
+#+END_SRC
+
+Command line usage requires *xml2rfc* and *xmllint* (libxml2-utils). The draft source is =beet.xml=.
